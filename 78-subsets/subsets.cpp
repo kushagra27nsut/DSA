@@ -1,18 +1,20 @@
 class Solution {
 public:
+    void recur(vector<int>& nums , int n , int t , vector<vector<int>>& ans , vector<int>& tmp ){
+        if (t == n ){
+            ans.push_back(tmp) ;
+            return ;
+        }
+        tmp.push_back(nums[t]);
+        recur(nums, n , t+1 , ans , tmp );
+        tmp.pop_back() ;
+        recur(nums , n , t +1 , ans , tmp) ;
+    }
     vector<vector<int>> subsets(vector<int>& nums) {
         int n = nums.size() ;
         vector<vector<int>> ans ;
-        int subsets = 1<<n ;
-        for(int sub = 0 ; sub < subsets ; sub++ ){
-            vector<int> tmp ;
-            for(int i = 0 ; i < n ; i++ ){
-                if ( sub & 1<<i){
-                    tmp.push_back(nums[i]) ;
-                }
-            }
-            ans.push_back(tmp) ;
-        }
+        vector<int> tmp ;
+        recur( nums , n , 0 , ans , tmp ) ;
         return ans ;
     }
 };
