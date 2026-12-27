@@ -8,6 +8,7 @@ public:
             return ;
         }
         for(int i = index ; i <= 9 ; i++){
+            if(i>n-k+1) break ;
             db.push_back(i);
             sum += i ;
             recur(k,n,ans,db,i+1,sum);
