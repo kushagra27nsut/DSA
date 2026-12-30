@@ -1,47 +1,29 @@
 class Solution {
 public:
-    bool issafe(int&n , vector<string> grid , int row , int col){
-        int duprow = row ;
-        int dupcol = col ;
-        // uper digonal
-        while( row >= 0 && col >= 0){
-            if(grid[row][col] == 'Q') return false ;
-            row-- ;
-            col -- ;
-        }
-        // left side 
-        row = duprow ;
-        col = dupcol ;
-        while(col>= 0){
-            if(grid[row][col] == 'Q') return false ;
-            col--;
-        }
-        col = dupcol ;
-        // lower digonal
-        while(row < n && col >= 0){
-            if(grid[row][col] == 'Q') return false ;
-            row++ ;
-            col-- ;
-        }
-        return true ;
-    }
-    void canplace(int&n ,vector<string>& grid , vector<vector<string>>& ans , int col){
+    void canplace(int&n ,vector<string>& grid , vector<vector<string>>& ans ,vector<int>& leftrow , vector<int>& lowerdigonal , vector<int>& upperdigonal , int col){
         if(col == n ){
             ans.push_back(grid) ;
             return ;
         }
         for(int row = 0 ; row < n ; row++){
-            if(issafe(n,grid,row,col)){
+            if(leftrow[row] == 0 && lowerdigonal[row+col] == 0 && upperdigonal[n-1+row-col] == 0){
                 grid[row][col] = 'Q';
-                canplace(n,grid,ans,col+1) ;
+                leftrow[row] = 1 ;
+                lowerdigonal[row+col] = 1 ;
+                upperdigonal[n-1+row - col] = 1 ;
+                canplace(n,grid,ans,leftrow , lowerdigonal , upperdigonal ,col+1) ;
                 grid[row][col] = '.';
+                leftrow[row] = 0 ;
+                lowerdigonal[row+col] = 0 ;
+                upperdigonal[n-1+row - col] = 0 ;
             }
         }
     }
     vector<vector<string>> solveNQueens(int n) {
         vector<vector<string>> ans ;
         vector<string> grid(n,string(n,'.')) ;
-        canplace(n,grid,ans,0) ;
+        vector<int> leftrow(n,0) , lowerdigonal(2*n -1 , 0) , upperdigonal(2*n - 1 ,0);
+        canplace(n,grid,ans,leftrow,lowerdigonal,upperdigonal,0) ;
         return ans ;
     }
 };
