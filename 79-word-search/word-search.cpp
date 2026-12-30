@@ -19,6 +19,7 @@ public:
     bool exist(vector<vector<char>>& board, string word) {
         int rows = board.size();
         int columns = board[0].size() ;
+        if (word.size() > rows * columns) return false;
         for(int row = 0 ; row < rows ; row++){
             for(int column = 0 ; column < columns ; column++){
                 if(isfound(board,word,rows,columns,row,column,0)){
