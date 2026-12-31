@@ -27,9 +27,8 @@ public:
                         if (check(board, row, col, num)){
                             board[row][col] = num ;
                             if(recur(board)) return true ;
-
+                            board[row][col] = '.' ;
                         }
-                        board[row][col] = '.' ;
                     }
                     return false ;
                 }
