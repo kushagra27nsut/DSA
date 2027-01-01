@@ -13,9 +13,7 @@ public:
                 }
                 left++ ;
             }
-            if(mp.size() <= 2){
-                ans = max(ans ,right - left +1 );
-            }
+            ans = max(ans ,right - left +1 );
         }
         return ans ;
     }
