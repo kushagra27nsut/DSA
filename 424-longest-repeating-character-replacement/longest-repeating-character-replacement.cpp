@@ -10,10 +10,6 @@ public:
             maxfreq = max(maxfreq,tmp[s[r]-'A']) ;
             while((r-l+1) - maxfreq >k){
                 tmp[s[l]-'A']--;
-                maxfreq= 0 ;
-                for(int i = 0 ; i < 26 ; i++){
-                    maxfreq = max(maxfreq,tmp[i]) ;
-                }
                 l++;
             }
             ans = max(ans, r-l+1);
